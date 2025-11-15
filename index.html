@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Scuderia in Bloom - Maneggio nei Colli Euganei. Pensione cavalli, lezioni di equitazione, preparazione agonisti e passeggiate a cavallo.">
+    <meta name="theme-color" content="#1a3a52">
+    <title>Scuderia in Bloom ASD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .logo-image {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a3a52;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #1a3a52;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 90px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section - Home */
+        .hero {
+            height: calc(100vh - 90px);
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: #1a3a52;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid #1a3a52;
+        }
+
+        .cta-button:hover {
+            background: #0f2538;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: #1a3a52;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a3a52;
+        }
+
+        /* Chi Siamo Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text h3 {
+            color: #1a3a52;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Services Page */
+        #servizi-page {
+            background: #f9f9f9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .service-card h3 {
+            color: #1a3a52;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.6rem;
+        }
+
+        .service-card p {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #1a3a52;
+            font-weight: bold;
+        }
+
+        /* Gallery Page */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            height: 350px;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 58, 82, 0.9);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Contact Page */
+        #contatti-page {
+            background: #f9f9f9;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            background: #1a3a52;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #0f2538;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .contact-info h3 {
+            color: #1a3a52;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info .icon {
+            font-size: 1.3rem;
+            min-width: 30px;
+        }
+
+        .map-container {
+            margin-top: 3rem;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a3a52;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            /* iPad and tablets */
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Mobile landscape and small tablets */
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .logo-image {
+                height: 50px;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.9rem;
+            }
+
+            .page {
+                padding-top: 140px;
+            }
+
+            .hero {
+                height: calc(100vh - 140px);
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .cta-button {
+                width: 90%;
+                text-align: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .contact-form input,
+            .contact-form textarea {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Mobile portrait */
+            .logo {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .logo-image {
+                height: 45px;
+            }
+
+            .logo-text {
+                font-size: 1.3rem;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .about-text {
+                font-size: 1rem;
+            }
+
+            .service-icon {
+                font-size: 2.5rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.4rem;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+
+            .contact-info p {
+                font-size: 1rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta-button {
+                padding: 0.9rem 1.2rem;
+                font-size: 1rem;
+            }
+
+            footer {
+                padding: 1.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Accessibility improvements */
+        * {
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+        }
+
+        a, button, .logo {
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+        }
+
+        /* Ensure minimum touch target size (44x44px) */
+        .nav-links a,
+        .cta-button,
+        .submit-button {
+            min-height: 44px;
+            min-width: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Better focus states for accessibility */
+        a:focus,
+        button:focus,
+        input:focus,
+        textarea:focus {
+            outline: 3px solid #1a3a52;
+            outline-offset: 2px;
+        }
+
+        /* Social links hover effects */
+        footer a:hover {
+            opacity: 0.8;
+        }
+
+        /* Prevent horizontal scroll on mobile */
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Better image loading on slow connections */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo" onclick="showPage('home')">
+                <img src="Logo_scuderia_in_bloom-removebg-preview.png" alt="Logo Scuderia in Bloom" class="logo-image">
+                <span class="logo-text">Scuderia in Bloom</span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('chi-siamo')">Chi Siamo</a></li>
+                <li><a onclick="showPage('servizi')">Servizi</a></li>
+                <li><a onclick="showPage('galleria')">Galleria</a></li>
+                <li><a onclick="showPage('contatti')">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Scuderia in Bloom</h1>
+                <p>La tua passione equestre nel cuore dei Colli Euganei</p>
+                <div class="hero-buttons">
+                    <a onclick="showPage('servizi')" class="cta-button">Scopri i Servizi</a>
+                    <a onclick="showPage('contatti')" class="cta-button secondary">Contattaci</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passeggiate Section -->
+        <section style="background: white;">
+            <h2 class="section-title">Passeggiate a Cavallo nei Colli Euganei</h2>
+            <div class="about-content">
+                <img src="https://images.unsplash.com/photo-1595090945494-34d8747e3564?w=800" alt="Passeggiata nei Colli Euganei" class="about-image">
+                <div class="about-text">
+                    <p>Scopri la bellezza del <strong>Parco Regionale dei Colli Euganei</strong> a cavallo, un'esperienza unica che ti permetterà di esplorare sentieri panoramici immersi nella natura.</p>
+                    <p>Le nostre guide esperte ti accompagneranno attraverso percorsi suggestivi tra boschi, vigneti e borghi medievali, regalandoti momenti indimenticabili in completa sicurezza.</p>
+                    <p><strong>Tipologie di passeggiate:</strong></p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #1a3a52; font-weight: bold;">🌄</span>
+                            Escursioni di mezza giornata
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #1a3a52; font-weight: bold;">🌅</span>
+                            Passeggiate al tramonto
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #1a3a52; font-weight: bold;">👨‍👩‍👧‍👦</span>
+                            Percorsi per famiglie
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #1a3a52; font-weight: bold;">🎯</span>
+                            Tour tematici (vino, storia, natura)
+                        </li>
+                    </ul>
+                    <p style="margin-top: 1.5rem;">
+                        <a onclick="showPage('servizi')" class="cta-button" style="display: inline-block; padding: 0.8rem 1.5rem; font-size: 1rem;">Scopri di più</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Preview Section -->
+        <section style="background: #f9f9f9;">
+            <h2 class="section-title">La Nostra Galleria</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 3rem; color: #666;">Scopri i momenti più belli della Scuderia in Bloom</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?w=600" alt="Cavallo al galoppo">
+                    <div class="gallery-caption">Al galoppo nei Colli Euganei</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1598439210625-5067c578f3f6?w=600" alt="Lezione di equitazione">
+                    <div class="gallery-caption">Lezioni di equitazione</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=600" alt="Cavalli al pascolo">
+                    <div class="gallery-caption">I nostri cavalli</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=600" alt="Salto ostacoli">
+                    <div class="gallery-caption">Salto ostacoli</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595090945494-34d8747e3564?w=600" alt="Passeggiata">
+                    <div class="gallery-caption">Passeggiate guidate</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567095751939-439cab1e5e1d?w=600" alt="Box cavalli">
+                    <div class="gallery-caption">Le nostre strutture</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a onclick="showPage('galleria')" class="cta-button">Vedi tutta la galleria</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- CHI SIAMO PAGE -->
+    <div id="chi-siamo-page" class="page">
+        <section>
+            <h2 class="section-title">Chi Siamo</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Benvenuti alla <strong>Scuderia in Bloom</strong>, un luogo dove la passione per i cavalli incontra la bellezza naturale dei Colli Euganei.</p>
+                    <p>La nostra struttura offre un ambiente accogliente e professionale, dove cavalli e cavalieri possono crescere insieme in armonia con la natura circostante.</p>
+                    
+                    <h3>La Nostra Filosofia</h3>
+                    <p>Con istruttori qualificati FISE e una filosofia basata sul rispetto e sulla cura degli animali, ci impegniamo a offrire un'esperienza equestre completa per tutti i livelli, dai principianti agli agonisti.</p>
+                    
+                    <h3>Il Territorio</h3>
+                    <p>Immersi nel Parco Regionale dei Colli Euganei, offriamo l'opportunità unica di vivere l'equitazione in un contesto naturalistico straordinario, con sentieri panoramici e paesaggi mozzafiato.</p>
+                    
+                    <p>Scopri il piacere di cavalcare attraverso i suggestivi sentieri e vivi la magia del rapporto con il cavallo in un ambiente sicuro e stimolante.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1589828822810-c7f64e1d76f2?w=800" alt="Cavalli nella scuderia" class="about-image">
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVIZI PAGE -->
+    <div id="servizi-page" class="page">
+        <section>
+            <h2 class="section-title">I Nostri Servizi</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Pensione Cavalli</h3>
+                    <p>Offriamo una pensione completa per il tuo cavallo in un ambiente sereno e sicuro.</p>
+                    <ul>
+                        <li>Box spaziosi e confortevoli</li>
+                        <li>Gestione professionale quotidiana</li>
+                        <li>Alimentazione personalizzata</li>
+                        <li>Paddock e campo in sabbia</li>
+                        <li>Assistenza veterinaria</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Lezioni di Equitazione</h3>
+                    <p>Corsi per tutti i livelli con istruttori qualificati FISE.</p>
+                    <ul>
+                        <li>Lezioni individuali e di gruppo</li>
+                        <li>Corsi per principianti</li>
+                        <li>Perfezionamento tecnico</li>
+                        <li>Salto ostacoli e dressage</li>
+                        <li>Battesimo della sella</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏆</div>
+                    <h3>Preparazione Agonisti</h3>
+                    <p>Programmi di allenamento personalizzati per binomi competitivi.</p>
+                    <ul>
+                        <li>Allenamento mirato</li>
+                        <li>Preparazione gare FISE</li>
+                        <li>Analisi video</li>
+                        <li>Supporto psicologico</li>
+                        <li>Trasferte per competizioni</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🌄</div>
+                    <h3>Passeggiate nei Colli Euganei</h3>
+                    <p>Esplora i meravigliosi sentieri del parco regionale a cavallo.</p>
+                    <ul>
+                        <li>Guide esperte del territorio</li>
+                        <li>Percorsi panoramici</li>
+                        <li>Escursioni di mezza giornata</li>
+                        <li>Gite al tramonto</li>
+                        <li>Per tutti i livelli</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERIA PAGE -->
+    <div id="galleria-page" class="page">
+        <section>
+            <h2 class="section-title">Galleria</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?w=600" alt="Cavallo al galoppo">
+                    <div class="gallery-caption">Al galoppo nei Colli Euganei</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1598439210625-5067c578f3f6?w=600" alt="Lezione di equitazione">
+                    <div class="gallery-caption">Lezioni di equitazione</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=600" alt="Cavalli al pascolo">
+                    <div class="gallery-caption">I nostri cavalli</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=600" alt="Salto ostacoli">
+                    <div class="gallery-caption">Salto ostacoli</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595090945494-34d8747e3564?w=600" alt="Passeggiata">
+                    <div class="gallery-caption">Passeggiate guidate</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567095751939-439cab1e5e1d?w=600" alt="Box cavalli">
+                    <div class="gallery-caption">Le nostre strutture</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTATTI PAGE -->
+    <div id="contatti-page" class="page">
+        <section>
+            <h2 class="section-title">Contattaci</h2>
+            <div class="contact-content">
+                <form class="contact-form">
+                    <input type="text" placeholder="Nome e Cognome" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Telefono">
+                    <textarea placeholder="Scrivi qui il tuo messaggio..." required></textarea>
+                    <button type="submit" class="submit-button">Invia Messaggio</button>
+                </form>
+                <div class="contact-info">
+                    <h3>Informazioni di Contatto</h3>
+                    <p><span class="icon">📍</span> <strong>Indirizzo:</strong><br>Via Pastorie, 21<br>35037 Treponti (PD)<br>Colli Euganei, Veneto</p>
+                    <p><span class="icon">📞</span> <strong>Telefono:</strong><br>+39 [Inserire numero]</p>
+                    <p><span class="icon">✉️</span> <strong>Email:</strong><br>info@scuderiainbloom.it</p>
+                    <p><span class="icon">🕒</span> <strong>Orari:</strong><br>Tutti i giorni: 8:00 - 20:00</p>
+                    
+                    <h3 style="margin-top: 2rem;">Seguici sui Social</h3>
+                    <div style="display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <a href="https://www.facebook.com/ScuderiaInBloomAsd" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; background: #1877f2; color: white; text-decoration: none; border-radius: 5px; transition: all 0.3s; font-size: 1rem;">
+                            <span style="font-size: 1.3rem;">📘</span> Facebook
+                        </a>
+                        <a href="https://www.instagram.com/scuderia_inbloom/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; text-decoration: none; border-radius: 5px; transition: all 0.3s; font-size: 1rem;">
+                            <span style="font-size: 1.3rem;">📷</span> Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2802.8362877489824!2d11.758956876531857!3d45.29889597107425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477ed7b7e7e7e7e7%3A0x7e7e7e7e7e7e7e7e!2sVia%20Pastorie%2C%2021%2C%2035037%20Treponti%20PD!5e0!3m2!1sit!2sit!4v1234567890123!5m2!1sit!2sit" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; border-radius: 10px;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mappa Scuderia in Bloom">
+                </iframe>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Scuderia in Bloom - Tutti i diritti riservati</p>
+        <p>Via Pastorie, 21 - 35037 Treponti (PD) - Colli Euganei, Veneto</p>
+        <div style="margin-top: 1rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+            <a href="https://www.facebook.com/ScuderiaInBloomAsd" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: none; transition: opacity 0.3s;">
+                📘 Facebook
+            </a>
+            <a href="https://www.instagram.com/scuderia_inbloom/" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: none; transition: opacity 0.3s;">
+                📷 Instagram
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageName) {
+            // Nascondi tutte le pagine
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Mostra la pagina selezionata
+            const selectedPage = document.getElementById(pageName + '-page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Grazie per il tuo messaggio! Ti contatteremo presto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
